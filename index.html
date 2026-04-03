@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Pizza | AI Engineer · Data Scientist · MLOps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --bg2: #111827;
+      --bg3: #1a2235;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(99,179,237,0.4);
+      --text: #f0f4ff;
+      --muted: #8b97b1;
+      --accent: #63b3ed;
+      --accent2: #4fd1c5;
+      --accent3: #b794f4;
+      --green: #68d391;
+      --card: rgba(255,255,255,0.035);
+      --card-hover: rgba(99,179,237,0.06);
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      background: rgba(11,15,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 600; font-size: 15px; color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo-badge {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; color: #fff;
+      font-family: var(--mono);
+    }
+    .nav-links { display: flex; gap: 0; align-items: center; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 13.5px; font-weight: 400;
+      padding: 6px 14px; border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--muted); border-radius: 2px; transition: 0.3s; }
+
+    /* HERO */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 2rem 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(99,179,237,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 30% 80%, rgba(183,148,244,0.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 340px;
+      gap: 3rem; align-items: center; position: relative;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(99,179,237,0.1); border: 1px solid rgba(99,179,237,0.25);
+      color: var(--accent); font-size: 12px; font-family: var(--mono);
+      padding: 5px 12px; border-radius: 20px; margin-bottom: 1.5rem;
+    }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.15; margin-bottom: 0.5rem; }
+    .h1-sub { color: var(--accent); display: block; }
+    .hero-desc { color: var(--muted); font-size: 16px; max-width: 520px; margin: 1.2rem 0 2rem; line-height: 1.8; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 8px; font-size: 14px; font-weight: 500;
+      text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; font-family: 'Sora', sans-serif;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0b0f1a;
+    }
+    .btn-primary:hover { background: #90cdf4; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border-hover);
+    }
+    .btn-outline:hover { background: rgba(99,179,237,0.08); transform: translateY(-1px); }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1rem;
+      text-align: center; position: relative;
+    }
+    .avatar {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; color: #fff;
+      font-family: var(--mono);
+    }
+    .hero-card-name { font-size: 17px; font-weight: 600; }
+    .hero-card-role { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 0.5rem; }
+    .chip {
+      font-size: 11px; font-family: var(--mono);
+      padding: 4px 10px; border-radius: 20px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .chip.blue { background: rgba(99,179,237,0.1); border-color: rgba(99,179,237,0.25); color: var(--accent); }
+    .chip.teal { background: rgba(79,209,197,0.1); border-color: rgba(79,209,197,0.25); color: var(--accent2); }
+    .chip.purple { background: rgba(183,148,244,0.1); border-color: rgba(183,148,244,0.25); color: var(--accent3); }
+
+    /* SECTIONS */
+    section { padding: 90px 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; font-family: var(--mono); color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem;
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 700; margin-bottom: 0.75rem; }
+    .section-desc { color: var(--muted); font-size: 15px; max-width: 560px; margin-bottom: 3rem; }
+    .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; margin-bottom: 2rem; }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); font-size: 15px; margin-bottom: 1rem; line-height: 1.85; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      transition: border-color 0.2s;
+    }
+    .stat-card:hover { border-color: var(--border-hover); }
+    .stat-num { font-size: 26px; font-weight: 700; font-family: var(--mono); color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* EXPERIENCE */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .tl-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; }
+    .tl-left { text-align: right; padding-top: 4px; }
+    .tl-date { font-size: 12px; font-family: var(--mono); color: var(--muted); line-height: 1.5; }
+    .tl-right { position: relative; padding-left: 2rem; padding-bottom: 2.5rem; border-left: 1px solid var(--border); }
+    .tl-right:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute; left: -5px; top: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg);
+    }
+    .tl-company { font-size: 12px; color: var(--accent); font-family: var(--mono); margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .badge-current { font-size: 10px; background: rgba(104,211,145,0.15); color: var(--green); padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(104,211,145,0.3); }
+    .tl-title { font-size: 17px; font-weight: 600; margin-bottom: 0.75rem; }
+    .tl-desc { color: var(--muted); font-size: 14px; margin-bottom: 1rem; line-height: 1.75; }
+    .tl-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+    .tl-list li { font-size: 14px; color: var(--muted); display: flex; gap: 8px; }
+    .tl-list li::before { content: '▸'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+    .tl-list li strong { color: var(--text); font-weight: 500; }
+    .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 11px; font-family: var(--mono); padding: 3px 9px; border-radius: 4px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted); }
+
+    /* PROJECTS */
+    #projects { background: var(--bg2); }
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .proj-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.5rem;
+      transition: border-color 0.25s, background 0.25s, transform 0.2s;
+    }
+    .proj-card:hover { border-color: var(--border-hover); background: var(--card-hover); transform: translateY(-2px); }
+    .proj-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; margin-bottom: 1rem;
+    }
+    .proj-icon.blue { background: rgba(99,179,237,0.12); }
+    .proj-icon.teal { background: rgba(79,209,197,0.12); }
+    .proj-icon.purple { background: rgba(183,148,244,0.12); }
+    .proj-icon.green { background: rgba(104,211,145,0.12); }
+    .proj-result {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-family: var(--mono); color: var(--green);
+      background: rgba(104,211,145,0.1); border: 1px solid rgba(104,211,145,0.2);
+      padding: 3px 9px; border-radius: 10px; margin-bottom: 0.75rem;
+    }
+    .proj-title { font-size: 15px; font-weight: 600; margin-bottom: 0.4rem; }
+    .proj-challenge { font-size: 12px; color: var(--accent); font-family: var(--mono); margin-bottom: 0.5rem; }
+    .proj-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; }
+
+    /* SKILLS */
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .skill-group-title { font-size: 12px; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+    .skill-pill {
+      font-size: 13px; padding: 6px 14px; border-radius: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); transition: all 0.2s;
+    }
+    .skill-pill:hover { border-color: var(--border-hover); background: var(--card-hover); color: var(--accent); }
+
+    /* CERTS */
+    .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+      display: flex; align-items: flex-start; gap: 12px;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--border-hover); }
+    .cert-badge {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(99,179,237,0.2), rgba(183,148,244,0.2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: var(--accent); font-family: var(--mono);
+      flex-shrink: 0; text-align: center; line-height: 1.2;
+    }
+    .cert-name { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .cert-full { font-size: 12px; color: var(--muted); }
+
+    /* EDUCATION */
+    .edu-list { display: flex; flex-direction: column; gap: 14px; }
+    .edu-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; transition: border-color 0.2s;
+    }
+    .edu-card:hover { border-color: var(--border-hover); }
+    .edu-degree { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+    .edu-school { font-size: 13px; color: var(--accent); font-family: var(--mono); }
+    .edu-date { font-size: 12px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+    .badge-inprogress { font-size: 10px; background: rgba(99,179,237,0.12); color: var(--accent); padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(99,179,237,0.25); display: inline-block; margin-top: 4px; }
+
+    /* CONTACT */
+    #contact { background: var(--bg2); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-links { display: flex; flex-direction: column; gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      text-decoration: none; color: var(--text);
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--border-hover); background: var(--card-hover); transform: translateX(4px); }
+    .contact-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .contact-icon.email { background: rgba(99,179,237,0.12); }
+    .contact-icon.li { background: rgba(79,209,197,0.12); }
+    .contact-icon.gh { background: rgba(183,148,244,0.12); }
+    .contact-link-label { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+    .contact-link-value { font-size: 14px; font-weight: 500; }
+    .contact-cta h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .contact-cta p { color: var(--muted); font-size: 15px; margin-bottom: 1.5rem; line-height: 1.8; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 60px; left: 0; right: 0; background: var(--bg2); border-bottom: 1px solid var(--border); padding: 1rem 2rem; gap: 4px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .about-grid, .skills-layout, .contact-grid, .projects-grid, .certs-grid { grid-template-columns: 1fr; }
+      .tl-item { grid-template-columns: 1fr; gap: 0; }
+      .tl-left { text-align: left; padding-bottom: 0.5rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <span class="nav-logo-badge">DP</span>
+    Diego Pizza
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Inicio</a>
+    <a href="#about">Sobre mí</a>
+    <a href="#experience">Experiencia</a>
+    <a href="#projects">Proyectos</a>
+    <a href="#skills">Habilidades</a>
+    <a href="#contact">Contacto</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-tag">Disponible para nuevas oportunidades</div>
+      <h1>Hola, soy<br><span class="h1-sub">Diego Pizza.</span></h1>
+      <p class="hero-desc">
+        AI Engineer & Data Scientist con experiencia end-to-end en Microsoft Azure. Especializado en forecasting, MLOps y desarrollo de agentes con IA Generativa — transformando requerimientos de negocio en soluciones de ML escalables.
+      </p>
+      <div class="btn-row">
+        <a href="#contact" class="btn btn-primary">Contáctame</a>
+        <a href="#experience" class="btn btn-outline">Ver experiencia</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar">DP</div>
+      <div class="hero-card-name">Diego Antonio Pizza</div>
+      <div class="hero-card-role">AI Engineer · Data Scientist · MLOps</div>
+      <div class="hero-chips">
+        <span class="chip blue">Azure ML</span>
+        <span class="chip teal">LLMs & RAG</span>
+        <span class="chip purple">MLOps</span>
+        <span class="chip blue">Forecasting</span>
+        <span class="chip teal">AI Foundry</span>
+        <span class="chip">Python</span>
+        <span class="chip">Power BI</span>
+        <span class="chip">Microsoft Fabric</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">// Trayectoria</div>
+    <h2>Sobre mí</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Soy AI Engineer y Data Scientist con experiencia end-to-end en Microsoft Azure, enfocado en llevar modelos de machine learning a producción real. Me especializo en forecasting, modelos de regresión, MLOps y desarrollo de agentes con IA Generativa.
+        </p>
+        <p>
+          Combino una sólida base técnica con pensamiento analítico orientado a resultados medibles. Cuento con certificaciones Microsoft (DP-600 y DP-100) y tengo experiencia construyendo pipelines automatizados con Azure Machine Learning, Microsoft Fabric y AI Foundry.
+        </p>
+        <p>
+          Actualmente cursando Ingeniería en Sistemas en UTN y la Diplomatura en IA en Humai, con foco en arquitectura cloud y agentes de IA generativa.
+        </p>
+      </div>
+      <div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Certificaciones Microsoft</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">1.5+</div>
+            <div class="stat-label">Años en ML/AI</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">+40%</div>
+            <div class="stat-label">Engagement con agente IA</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">~20%</div>
+            <div class="stat-label">Error en forecasting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">// Experiencia</div>
+    <h2>Trayectoria profesional</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-date">Sep 2024<br>Mar 2026<br>1 año 6 meses</div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-dot"></div>
+          <div class="tl-company">
+            Readymind
+          </div>
+          <div class="tl-title">Data Scientist</div>
+          <div class="tl-desc">Rol finalizado por reestructuración organizacional. Trabajé de forma end-to-end en proyectos de ML, automatización e IA Generativa.</div>
+          <ul class="tl-list">
+            <li><strong>+40% engagement en LinkedIn:</strong> Desarrollé agente con GPT-4o sobre Azure AI Foundry combinando RAG y el algoritmo de posicionamiento de LinkedIn. Los usuarios enviaban borradores y el agente devolvía recomendaciones priorizadas antes de publicar.</li>
+            <li><strong>Automatización de informes financieros:</strong> Diseñé modelo semántico y pipeline automatizado con Microsoft Fabric y Power Automate, reduciendo horas de carga operativa en procesos fiscales.</li>
+            <li><strong>Forecasting de ventas (Prophet / SARIMAX):</strong> Pipeline predictivo end-to-end en Azure ML con ~20% de error sobre valores reales, incluyendo reentrenamiento automático y dashboard en Power BI.</li>
+            <li><strong>Modelo regresión industrial (cemento):</strong> Regresión multilineal para predecir resistencia del producto en función del Clinker, resolviendo necesidad crítica del área de producción.</li>
+          </ul>
+          <div class="tl-tags">
+            <span class="tag">Azure ML</span>
+            <span class="tag">AI Foundry</span>
+            <span class="tag">GPT-4o</span>
+            <span class="tag">RAG</span>
+            <span class="tag">Prophet</span>
+            <span class="tag">SARIMAX</span>
+            <span class="tag">Microsoft Fabric</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">// Proyectos</div>
+    <h2>Proyectos destacados</h2>
+    <div class="divider"></div>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-icon blue">🤖</div>
+        <div class="proj-result">+40% organic engagement</div>
+        <div class="proj-title">Agente IA para contenido LinkedIn</div>
+        <div class="proj-challenge">Azure AI Foundry · GPT-4o · RAG</div>
+        <p class="proj-desc">Agente que combina RAG con el algoritmo de posicionamiento de LinkedIn. Puntúa borradores y devuelve recomendaciones priorizadas antes de publicar, usando los últimos 3 posts como baseline.</p>
+        <div class="tl-tags">
+          <span class="tag">GPT-4o</span>
+          <span class="tag">RAG</span>
+          <span class="tag">AI Foundry</span>
+          <span class="tag">Azure</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon teal">📈</div>
+        <div class="proj-result">~20% error margin</div>
+        <div class="proj-title">Pipeline de forecasting de ventas</div>
+        <div class="proj-challenge">Azure ML · Prophet · SARIMAX</div>
+        <p class="proj-desc">Modelo predictivo end-to-end con reentrenamiento automático y dashboard en Power BI para stakeholders. Desplegado en Azure Machine Learning con triggers de CI/CD.</p>
+        <div class="tl-tags">
+          <span class="tag">Prophet</span>
+          <span class="tag">SARIMAX</span>
+          <span class="tag">Azure ML</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon purple">🏭</div>
+        <div class="proj-result">Producción crítica resuelta</div>
+        <div class="proj-title">Modelo predictivo industrial</div>
+        <div class="proj-challenge">Regresión multilineal · scikit-learn</div>
+        <p class="proj-desc">Regresión multilineal para determinar la resistencia del cemento en función del Clinker. Primera solución data-driven para el área de producción, sin antecedentes previos.</p>
+        <div class="tl-tags">
+          <span class="tag">scikit-learn</span>
+          <span class="tag">Python</span>
+          <span class="tag">Regresión</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-icon green">⚡</div>
+        <div class="proj-result">Horas operativas reducidas</div>
+        <div class="proj-title">Automatización de informes financieros</div>
+        <div class="proj-challenge">Microsoft Fabric · Power Automate</div>
+        <p class="proj-desc">Modelo semántico y pipeline automatizado que elimina la carga manual en ciclos de reporte fiscal. Integrado con Power Automate para triggers automáticos y distribución.</p>
+        <div class="tl-tags">
+          <span class="tag">Microsoft Fabric</span>
+          <span class="tag">Power Automate</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div class="proj-card">
+        <div class="proj-icon blue">🔗</div>
+        <div class="proj-title">ML / Data Science Pipeline</div>
+        <div class="proj-challenge">github.com/DiegoAPizza</div>
+        <p class="proj-desc">Pipeline de machine learning end-to-end en Python con preprocesamiento, entrenamiento, evaluación y visualización. Estructura de código modular lista para producción.</p>
+        <div class="tl-tags">
+          <span class="tag">Python</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">Matplotlib</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon purple">🦜</div>
+        <div class="proj-title">LangChain AI Engineer Roadmap</div>
+        <div class="proj-challenge">github.com/DiegoAPizza</div>
+        <p class="proj-desc">Proyecto de aprendizaje estructurado cubriendo LangChain (LCEL, agentes, RAG), evaluación RAGAS, MLflow y GitHub Actions CI/CD con Groq API y embeddings locales de HuggingFace.</p>
+        <div class="tl-tags">
+          <span class="tag">LangChain</span>
+          <span class="tag">MLflow</span>
+          <span class="tag">RAGAS</span>
+          <span class="tag">Groq</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">// Stack</div>
+    <h2>Habilidades</h2>
+    <div class="divider"></div>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group-title">Cloud & MLOps</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Azure Machine Learning</span>
+          <span class="skill-pill">Microsoft Fabric</span>
+          <span class="skill-pill">AI Foundry</span>
+          <span class="skill-pill">Power Automate</span>
+          <span class="skill-pill">Azure DevOps</span>
+          <span class="skill-pill">MLflow</span>
+          <span class="skill-pill">GitHub Actions</span>
+        </div>
+        <div class="skill-group-title">AI & LLMs</div>
+        <div class="skill-pills">
+          <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">GPT-4o</span>
+          <span class="skill-pill">LLaMA 3</span>
+          <span class="skill-pill">RAG</span>
+          <span class="skill-pill">ChromaDB</span>
+          <span class="skill-pill">HuggingFace</span>
+          <span class="skill-pill">RAGAS</span>
+          <span class="skill-pill">Groq API</span>
+        </div>
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="skill-pills">
+          <span class="skill-pill">🧩 Pensamiento analítico</span>
+          <span class="skill-pill">🚀 Aprendizaje autónomo</span>
+          <span class="skill-pill">🗣️ Comunicación efectiva</span>
+          <span class="skill-pill">🔄 Adaptabilidad</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">ML & Forecasting</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Prophet</span>
+          <span class="skill-pill">SARIMAX</span>
+          <span class="skill-pill">Regresión multilineal</span>
+          <span class="skill-pill">scikit-learn</span>
+          <span class="skill-pill">Pipelines ML</span>
+        </div>
+        <div class="skill-group-title">Lenguajes & Visualización</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python (avanzado)</span>
+          <span class="skill-pill">SQL (intermedio)</span>
+          <span class="skill-pill">Power BI</span>
+          <span class="skill-pill">Matplotlib</span>
+          <span class="skill-pill">Seaborn</span>
+          <span class="skill-pill">Streamlit</span>
+        </div>
+        <div class="skill-group-title">Idiomas</div>
+        <div class="skill-pills">
+          <span class="skill-pill">🇦🇷 Español — Nativo</span>
+          <span class="skill-pill">🇬🇧 Inglés — B1 (en progreso)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div style="margin-top: 3rem;">
+      <div class="section-label" style="margin-bottom: 0.5rem;">// Certificaciones</div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-badge">DP<br>600</div>
+          <div>
+            <div class="cert-name">DP-600</div>
+            <div class="cert-full">Microsoft Fabric Analytics Engineer Associate</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-badge">DP<br>100</div>
+          <div>
+            <div class="cert-name">DP-100</div>
+            <div class="cert-full">Azure Data Scientist Associate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div style="margin-top: 3rem;">
+      <div class="section-label" style="margin-bottom: 0.5rem;">// Educación</div>
+      <div class="edu-list">
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">Ingeniería en Sistemas de Información</div>
+            <div class="edu-school">UTN — Universidad Tecnológica Nacional</div>
+            <span class="badge-inprogress">En curso</span>
+          </div>
+          <div class="edu-date">Mar 2022 – Presente</div>
+        </div>
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">Diplomatura en Inteligencia Artificial</div>
+            <div class="edu-school">Humai Institute</div>
+            <span class="badge-inprogress">En curso</span>
+          </div>
+          <div class="edu-date">2026 – Presente</div>
+        </div>
+        <div class="edu-card">
+          <div>
+            <div class="edu-degree">Técnico en Computación</div>
+            <div class="edu-school">Hogar Naval Stella Maris</div>
+          </div>
+          <div class="edu-date">Mar 2015 – Dic 2021</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">// Contacto</div>
+    <h2>Hablemos</h2>
+    <div class="divider"></div>
+    <div class="contact-grid">
+      <div class="contact-cta">
+        <h3>¿Tenés un proyecto en mente?</h3>
+        <p>Estoy disponible para roles de AI/ML, consultoría técnica o colaboraciones. Si querés construir algo con IA Generativa, MLOps o forecasting, escribime.</p>
+        <a href="mailto:diegoantonio40@live.com" class="btn btn-primary">Enviar un mensaje</a>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:diegoantonio40@live.com" class="contact-link">
+          <div class="contact-icon email">✉️</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">diegoantonio40@live.com</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/diegopizza" target="_blank" class="contact-link">
+          <div class="contact-icon li">💼</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">linkedin.com/in/diegopizza</div>
+          </div>
+        </a>
+        <a href="https://github.com/DiegoAPizza" target="_blank" class="contact-link">
+          <div class="contact-icon gh">⚙️</div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/DiegoAPizza</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display: flex; justify-content: center; gap: 24px; margin-bottom: 1rem; font-size: 13px;">
+    <a href="#home">Inicio</a>
+    <span style="color: var(--border)">·</span>
+    <a href="#about">Sobre mí</a>
+    <span style="color: var(--border)">·</span>
+    <a href="#projects">Proyectos</a>
+    <span style="color: var(--border)">·</span>
+    <a href="#skills">Habilidades</a>
+    <span style="color: var(--border)">·</span>
+    <a href="#contact">Contacto</a>
+  </div>
+  <p>© 2026 Diego Pizza · AI Engineer & Data Scientist · Buenos Aires, Argentina</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    links.forEach(l => {
+      l.style.color = l.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
